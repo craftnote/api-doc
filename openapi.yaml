@@ -1,7 +1,19 @@
 openapi: 3.0.0
 info:
   title: Craftnote API
-  description: API to manage projects, files and users in Craftnote.
+  description: |
+    API to manage projects, files and users in Craftnote.
+
+    ## Rate limit
+    Each company can make **3 calls per second on average**, with short bursts of up to **30 calls**.
+    All API keys of a company share this limit.
+
+    When a company goes over the limit, the API answers with status `429 Too Many Requests`
+    and a `Retry-After` header that says how many seconds to wait. Clients must:
+
+    - wait the number of seconds in `Retry-After`, then send the same call again;
+    - not poll in a tight loop: ask for changes every few minutes, or use webhooks to hear about changes;
+    - spread bulk work (for example syncing many projects or files) so it stays under 3 calls per second.
   contact:
     name: myCraftnote Digital GmbH
     url: https://www.craftnote.de
@@ -37,6 +49,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /company/settings:
@@ -57,6 +71,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /company/settings/projectstatus:
@@ -75,6 +91,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /company/settings/projectstatus/{statusId}:
@@ -102,6 +120,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     post:
@@ -136,6 +156,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     patch:
@@ -164,6 +186,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     delete:
@@ -188,6 +212,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /company/members/me:
@@ -208,6 +234,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /projects:
@@ -245,6 +273,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     post:
@@ -271,6 +301,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
       x-codegen-request-body-name: body
@@ -299,6 +331,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     put:
@@ -332,6 +366,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     patch:
@@ -365,6 +401,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /projects/{projectId}/deeplink:
@@ -392,6 +430,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /projects/{projectId}/files:
@@ -429,6 +469,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     post:
@@ -479,6 +521,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         413:
           $ref: '#/components/responses/FileSize'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /files/{fileId}:
@@ -524,6 +568,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         413:
           $ref: '#/components/responses/FileSize'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     put:
@@ -571,6 +617,8 @@ paths:
           $ref: '#/components/responses/NotFound'
         413:
           $ref: '#/components/responses/FileSize'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /projects/{projectId}/members:
@@ -603,6 +651,8 @@ paths:
           $ref: '#/components/responses/NotAuthenticated'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     post:
@@ -638,6 +688,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
       x-codegen-request-body-name: body
@@ -674,6 +726,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /projects/{projectId}/times:
@@ -717,6 +771,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     post:
@@ -752,6 +808,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
       x-codegen-request-body-name: body
@@ -788,6 +846,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     get:
@@ -822,6 +882,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     put:
@@ -861,6 +923,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     patch:
@@ -900,6 +964,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /projects/{projectId}/tasks:
@@ -933,6 +999,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     post:
@@ -968,6 +1036,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
       x-codegen-request-body-name: body
@@ -1004,6 +1074,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     get:
@@ -1038,6 +1110,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     put:
@@ -1077,6 +1151,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
     patch:
@@ -1116,6 +1192,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         404:
           $ref: '#/components/responses/NotFound'
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: '#/components/responses/DefaultError'
   /projects/{projectId}/messages:
@@ -1145,6 +1223,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         404:
           $ref: "#/components/responses/NotFound"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: "#/components/responses/DefaultError"
     post:
@@ -1180,6 +1260,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         404:
           $ref: "#/components/responses/NotFound"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: "#/components/responses/DefaultError"
   /projects/{projectId}/messages/{messageId}:
@@ -1215,6 +1297,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         404:
           $ref: "#/components/responses/NotFound"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: "#/components/responses/DefaultError"
     delete:
@@ -1249,6 +1333,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         404:
           $ref: "#/components/responses/NotFound"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: "#/components/responses/DefaultError"
   /webhooks:
@@ -1274,6 +1360,8 @@ paths:
           $ref: "#/components/responses/NotAuthenticated"
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: "#/components/responses/DefaultError"
     post:
@@ -1300,6 +1388,8 @@ paths:
           $ref: "#/components/responses/NotAuthenticated"
         415:
           $ref: "#/components/responses/InvalidContent"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: "#/components/responses/DefaultError"
   /webhooks/{webhookId}:
@@ -1327,6 +1417,8 @@ paths:
           $ref: "#/components/responses/NotAuthenticated"
         404:
           $ref: "#/components/responses/NotFound"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: "#/components/responses/DefaultError"
     put:
@@ -1360,6 +1452,8 @@ paths:
           $ref: "#/components/responses/NotAuthenticated"
         404:
           $ref: "#/components/responses/NotFound"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
         default:
           $ref: "#/components/responses/DefaultError"
     delete:
@@ -1386,6 +1480,8 @@ paths:
           $ref: "#/components/responses/NotAuthenticated"
         404:
           $ref: "#/components/responses/NotFound"
+        429:
+          $ref: '#/components/responses/TooManyRequests'
 components:
   responses:
     BadRequest:
@@ -1430,6 +1526,19 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/FileSizeError'
+    TooManyRequests:
+      description: Too many calls for this company. Wait the number of seconds in the Retry-After header, then try again.
+      headers:
+        Retry-After:
+          description: Seconds to wait before the next call
+          schema:
+            type: integer
+            minimum: 1
+          example: 2
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/RateLimitError'
     DefaultError:
       description: Unexpected error
       content:
@@ -1476,6 +1585,17 @@ components:
         maximum: 100
         default: 100
   schemas:
+    RateLimitError:
+      required:
+        - code
+        - description
+      properties:
+        code:
+          type: string
+          example: rate_limit_exceeded
+        description:
+          type: string
+          example: "Too many calls for this company: at most 3 calls per second on average, short bursts of up to 30. Please wait the number of seconds in the Retry-After header and try again."
     Error:
       required:
         - message

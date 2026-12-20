@@ -11,6 +11,25 @@ An API Key can be created in the API Keys section of the Craftnote settings by a
 
 In addition to this API key, future versions of the Craftnote Public API will need a client ID that has to be send via the `X-CN-CLIENT-ID` header and can be obtained by contacting Craftnote via [schnittstelle@craftnote.de](mailto:schnittstelle@craftnote.de). 
 
+## Rate limit
+Each company can make **3 calls per second on average**, with short bursts of up to **30 calls**. All API keys of a company share this limit.
+
+When a company goes over the limit, the API answers with status `429 Too Many Requests` and a `Retry-After` header that says how many seconds to wait:
+```
+HTTP/1.1 429 Too Many Requests
+Retry-After: 2
+
+{
+    "code": "rate_limit_exceeded",
+    "description": "Too many calls for this company: at most 3 calls per second on average, short bursts of up to 30. Please wait the number of seconds in the Retry-After header and try again."
+}
+```
+
+Your client must:
+- wait the number of seconds in `Retry-After`, then send the same call again;
+- not poll in a tight loop: ask for changes every few minutes, or use [webhooks](#webhooks) to hear about changes;
+- spread bulk work (for example syncing many projects or files) so it stays under 3 calls per second.
+
 ## Concepts
 ### IDs
 All entities are identified by version 4 UUIDs such as:

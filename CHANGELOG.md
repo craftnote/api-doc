@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Rate limit: 3 calls per second on average per company, bursts of up to 30. Calls over the limit get `429 Too Many Requests` with a `Retry-After` header (seconds to wait). Documented on every endpoint and in the README.
 - Documented the existing `PATCH /projects/{projectId}` endpoint (partial update; omitted fields keep their current values), with the new `UpdateProject` schema.
 - `parentProject` is now marked nullable on create/update: set it to `null` to remove a project from its folder.
 - Projects now have a read-only `deleted` field, so deleted projects can be told apart from active ones.
