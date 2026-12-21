@@ -11,6 +11,25 @@ An API Key can be created in the API Keys section of the Craftnote settings by a
 
 In addition to this API key, future versions of the Craftnote Public API will need a client ID that has to be send via the `X-CN-CLIENT-ID` header and can be obtained by contacting Craftnote via [schnittstelle@craftnote.de](mailto:schnittstelle@craftnote.de). 
 
+## Rate limit
+Each company can make **3 calls per second on average**, with short bursts of up to **30 calls**. All API keys of a company share this limit.
+
+When a company goes over the limit, the API answers with status `429 Too Many Requests` and a `Retry-After` header that says how many seconds to wait:
+```
+HTTP/1.1 429 Too Many Requests
+Retry-After: 2
+
+{
+    "code": "rate_limit_exceeded",
+    "description": "Too many calls for this company: at most 3 calls per second on average, short bursts of up to 30. Please wait the number of seconds in the Retry-After header and try again."
+}
+```
+
+Your client must:
+- wait the number of seconds in `Retry-After`, then send the same call again;
+- not poll in a tight loop: ask for changes every few minutes, or use [webhooks](#webhooks) to get changes in real time (included in the [Office packages](https://www.craftnote.de/preise));
+- spread bulk work (for example syncing many projects or files) so it stays under 3 calls per second.
+
 ## Concepts
 ### IDs
 All entities are identified by version 4 UUIDs such as:
@@ -234,6 +253,8 @@ A work time can have the following states:
 
 ## Webhooks
 Webhooks allow you to receive real-time notifications when events occur in your Craftnote account. When an event happens, Craftnote sends an HTTP POST request to the URL you've configured for your webhook.
+
+Webhooks are included in the Office (Büro) and Office Plus (Büro Plus) packages, see [prices](https://www.craftnote.de/preise).
 
 ### Webhook Payload Structure
 When an event occurs, Craftnote sends a JSON payload to your webhook URL with the following structure:
