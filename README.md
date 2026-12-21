@@ -27,7 +27,7 @@ Retry-After: 2
 
 Your client must:
 - wait the number of seconds in `Retry-After`, then send the same call again;
-- not poll in a tight loop: ask for changes every few minutes, or use [webhooks](#webhooks) to hear about changes;
+- not poll in a tight loop: ask for changes every few minutes, or use [webhooks](#webhooks) to get changes in real time (included in the [Office packages](https://www.craftnote.de/preise));
 - spread bulk work (for example syncing many projects or files) so it stays under 3 calls per second.
 
 ## Concepts
@@ -253,6 +253,8 @@ A work time can have the following states:
 
 ## Webhooks
 Webhooks allow you to receive real-time notifications when events occur in your Craftnote account. When an event happens, Craftnote sends an HTTP POST request to the URL you've configured for your webhook.
+
+Webhooks are included in the Office (Büro) and Office Plus (Büro Plus) packages, see [prices](https://www.craftnote.de/preise).
 
 ### Webhook Payload Structure
 When an event occurs, Craftnote sends a JSON payload to your webhook URL with the following structure:

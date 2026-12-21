@@ -12,7 +12,8 @@ info:
     and a `Retry-After` header that says how many seconds to wait. Clients must:
 
     - wait the number of seconds in `Retry-After`, then send the same call again;
-    - not poll in a tight loop: ask for changes every few minutes, or use webhooks to hear about changes;
+    - not poll in a tight loop: ask for changes every few minutes, or use webhooks to get changes in real time
+      (included in the [Office packages](https://www.craftnote.de/preise));
     - spread bulk work (for example syncing many projects or files) so it stays under 3 calls per second.
   contact:
     name: myCraftnote Digital GmbH
